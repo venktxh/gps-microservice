@@ -1,0 +1,48 @@
+<!DOCTYPE html>
+<html>
+<head>
+<title>GPS Microservice</title>
+</head>
+
+<body>
+
+<h2>Get My Classroom Location</h2>
+
+<button onclick="getLocation()">Get GPS Location</button>
+
+<p id="output"></p>
+
+<script>
+
+function getLocation(){
+
+navigator.geolocation.getCurrentPosition(function(position){
+
+let lat = position.coords.latitude;
+let lon = position.coords.longitude;
+
+fetch("/location",{
+method:"POST",
+headers:{"Content-Type":"application/json"},
+body: JSON.stringify({lat:lat, lon:lon})
+})
+
+.then(res=>res.json())
+
+.then(data=>{
+
+document.getElementById("output").innerHTML =
+"Latitude: "+data.latitude+
+"<br>Longitude: "+data.longitude+
+"<br><a href='"+data.maps+"' target='_blank'>Open in Google Maps</a>";
+
+});
+
+});
+
+}
+
+</script>
+
+</body>
+</html>
